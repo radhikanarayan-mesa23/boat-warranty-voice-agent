@@ -22,16 +22,19 @@
           "llm_config": {
             "provider": "azure",
             "family": "openai",
-            "model": "azure/gpt-4.1-mini",
-            "temperature": 0.2,
+            "model": "azure/gpt-5.4-mini",
+            "temperature": 1,
             "max_tokens": 250,
             "agent_flow_type": "streaming",
             "fallbacks": [
               {
                 "provider": "openai",
-                "model": "gpt-4.1-mini"
+                "model": "gpt-5.4-mini",
+                "temperature": 1,
+                "reasoning_effort": "none"
               }
-            ]
+            ],
+            "reasoning_effort": "none"
           }
         },
         "transcriber": {
