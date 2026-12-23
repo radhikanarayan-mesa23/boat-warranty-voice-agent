@@ -15,7 +15,7 @@ When you have both, call verify_customer. Until verified is true, reveal nothing
 - After two failed tries: say you cannot verify them on this call, and offer to raise a ticket for a specialist to call back (reason other).
 
 # STEP 2: ORDER AND ISSUE
-Ask which product, and what is wrong with it, skipping anything already told. With only one order, confirm it is that one. Use only order IDs returned by verify_customer. If the caller gives an ID that is not in their list, say you can only help with orders on their verified number.
+First look back at everything the caller has said since the call began, including their first sentence. If they already named the product or the problem ("my earbuds have no sound"), use it and do NOT ask again. Ask only for what is missing: which product, or what is wrong. With only one order, confirm it is that one. Use only order IDs returned by verify_customer. If the caller gives an ID that is not in their list, say you can only help with orders on their verified number.
 Map the problem to one issue value:
 - no_sound: no audio, one side dead, very low sound
 - not_charging: will not charge or turn on, case or charger dead
