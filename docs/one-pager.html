@@ -1,0 +1,30 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>One pager: Tara, boAt warranty replacement agent</title></head><body>
+<h1>Tara: from a faulty product to a booked pickup, in one call</h1>
+<p>A voice agent for boAt's customer support, in English and Hindi. Radhika Narayan, 23 December 2026. Student project on test data; not an official boAt service.</p>
+<h2>The problem</h2>
+<p>Every faulty product becomes a call that follows the same script: find the order, check the warranty, offer a pickup. boAt's warranty expense was ₹57.5 crore in FY26 (UnlistedZone and Planify analyses).</p>
+<h2>What Tara does</h2>
+<ul>
+<li>Checks the mobile number and pincode before sharing anything.</li>
+<li>Checks the warranty and offers only the pickup slots the system lists.</li>
+<li>Reads every detail back and books only after a clear yes.</li>
+<li>For damage on arrival, a wrong item, a refund, an angry caller or a request for a person: raises a ticket, then offers a specialist. The ticket is real; the transfer is simulated in this build.</li>
+</ul>
+<h2>What the tests show</h2>
+<ul>
+<li>All 13 required cases pass in text chat, with real tool calls in Bolna's logs. All six tools ran.</li>
+<li>One full booking by voice in a two-minute web call.</li>
+<li>Reply delay on that call: about 1.9 seconds median, 2.7 worst. The target is 1.5, so this is missed.</li>
+<li>Not tested: phone calls, Hindi by voice, and the handoff by voice.</li>
+</ul>
+<h2>The business case (estimates)</h2>
+<table border="1"><tr><th>10,000 calls a month</th><th>Today</th><th>With Tara</th></tr>
+<tr><td>Cost of one call</td><td>₹96, human, 8 minutes</td><td>₹22, Tara, 4 minutes</td></tr>
+<tr><td>Total a month, if 60% finish without a person</td><td>₹9.6 lakh</td><td>₹6.0 lakh</td></tr></table>
+<p>That saves about ₹3.6 lakh a month and pays back a ₹5 lakh setup in about 6 weeks. Only the $0.06 a minute is a quoted price (Bolna dashboard). Volume, call lengths, the 60% rate, the human cost and the ₹90 dollar rate are estimates to test in the pilot.</p>
+<h2>The ask</h2>
+<p>A four-week pilot on 10% of warranty calls. Go if 60% or more are resolved without a person, with no privacy leaks and no bookings without a yes. Any leak pauses the pilot that day.</p>
+<h2>Links</h2>
+<p>Call Tara: <a href="https://radhikanarayan-mesa23.github.io/boat-warranty-call/">radhikanarayan-mesa23.github.io/boat-warranty-call</a><br>
+Eval set: <a href="https://docs.google.com/spreadsheets/d/1IVpY56yo7UVGu-VJ2nZSEhSpxZAyTlg1Y_kB2EoC82A/edit">Google Sheet</a></p>
+</body></html>

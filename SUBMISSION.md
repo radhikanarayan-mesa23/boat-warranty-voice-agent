@@ -10,7 +10,7 @@
 - [x] Web call link on slide 4: https://radhikanarayan-mesa23.github.io/boat-warranty-call/ (connects from a signed-out browser)
 - [ ] One full spoken call through that link
 - [ ] 60-second recording, then added to slide 4
-- [ ] Folder with prompt, tool JSON and test log
+- [x] One-pager folder (prompt, tool JSON, test log): https://drive.google.com/drive/folders/1jIYGDVVS0IfOqJLjZMpCH6rIpaou5cUY
 - [ ] GitHub repo made public
 - [ ] Bolna API key with 30-day expiry, pasted only in the form
 - [ ] Claude history link
