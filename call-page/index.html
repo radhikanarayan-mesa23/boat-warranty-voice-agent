@@ -4,45 +4,90 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#080506">
 <title>Talk to Tara, a warranty voice agent</title>
 <meta name="description" content="Student project. Call Tara from your browser to book a warranty replacement with test data.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='8' fill='%23c8202f'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='8' fill='%23e5162b'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--ground:#f4f2ed;--ink:#1a1917;--accent:#c8202f;--field:#1a1917;--on-field:#f4f2ed}
+:root{color-scheme:dark;--ground:#080506;--ink:#f8f3f2;--soft:#b3a7a6;--red:#e5162b;--edge:rgba(255,214,210,.16)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--ground);color:var(--ink);font:400 18px/1.5 Inter,system-ui,sans-serif}
-main{min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr}
-.call,.guide{padding:clamp(24px,5vw,72px);display:flex;flex-direction:column;justify-content:center}
-.guide{background:var(--field);color:var(--on-field)}
-h1,h2{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;letter-spacing:-.025em;margin:0;text-wrap:balance}
-h1{font-size:clamp(36px,4.6vw,68px);line-height:1.02}
-h2{font-size:28px;line-height:1.1}
-p{margin:0;max-width:34em}
-.lead{margin:28px 0 32px}
-bolna-widget{display:block;max-width:420px}
-.status{margin-top:16px;min-height:1.5em;color:var(--accent);font-weight:600}
-.note{font-size:16px}
-dl{margin:28px 0;display:grid;grid-template-columns:auto 1fr;gap:12px 28px}
-dt{font-weight:600}
-dd{margin:0;font-variant-numeric:tabular-nums}
-.guide ul{margin:16px 0 0;padding-left:1.1em}
-.guide li+li{margin-top:8px}
-.guide h2+ul{margin-top:20px}
-.also{margin-top:20px}
-@media (max-width:820px){main{grid-template-columns:1fr}.call{min-height:auto;padding-block:48px}.guide{padding-block:48px}}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 17px/1.5 "Host Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+main{min-height:100dvh;display:grid;grid-template:"intro call" auto "guide call" auto/1fr 1fr;align-content:center;column-gap:clamp(32px,5vw,80px);padding:40px clamp(20px,5vw,80px);overflow:clip;position:relative}
+h1,h2,p,dl,dd{margin:0}
+h1,h2{font-weight:500;text-wrap:balance}
+h1{font-size:clamp(38px,4.4vw,64px);line-height:1.03;letter-spacing:-.04em}
+h2{font-size:21px;line-height:1.2;letter-spacing:-.02em}
+.intro{grid-area:intro}
+.lead{margin-top:20px;max-width:30em;font-size:19px;color:var(--soft);text-wrap:pretty}
+.guide{grid-area:guide;margin-top:40px;max-width:34em}
+dl{margin:16px 0 32px;display:grid;grid-template-columns:auto 1fr;gap:8px 28px}
+dt{color:var(--soft)}
+dd{font-weight:500;font-variant-numeric:tabular-nums}
+.guide ul{margin:14px 0 0;padding-left:1.1em;color:var(--soft)}
+.guide li+li{margin-top:6px}
+.guide li::marker{color:var(--red)}
+
+.call{grid-area:call;position:relative;align-self:center;display:flex;flex-direction:column;align-items:center}
+.arc{position:absolute;z-index:0;left:50%;top:300px;width:min(680px,110%);aspect-ratio:1;border-radius:50%;transform:translateX(-50%);pointer-events:none;border:9px solid #ffe3df;filter:blur(7px);box-shadow:0 0 26px 8px var(--red),0 0 90px 14px rgba(229,22,43,.5),inset 0 0 30px 12px var(--red),inset 0 0 110px 24px rgba(160,8,26,.6);-webkit-mask:linear-gradient(rgba(0,0,0,.25),#000 45%);mask:linear-gradient(rgba(0,0,0,.25),#000 45%)}
+.card{position:relative;z-index:1;width:min(384px,100%);height:524px;border-radius:34px;overflow:hidden;display:flex;flex-direction:column;align-items:center;padding:28px;background:radial-gradient(90% 46% at 50% 104%,#f0182e 0,#a50a1c 38%,rgba(90,6,16,.5) 68%,transparent 100%),radial-gradient(80% 50% at 0 0,#3a0b11,transparent 75%),#0c0708;box-shadow:inset 0 0 0 1px var(--edge),0 30px 80px rgba(0,0,0,.6)}
+.card::before{content:"";position:absolute;inset:auto 0 0;height:46%;background:radial-gradient(circle,rgba(255,205,200,.3) 1px,transparent 1.4px) 0 0/13px 13px;-webkit-mask:linear-gradient(transparent,#000);mask:linear-gradient(transparent,#000)}
+.card>*{position:relative}
+.say{align-self:stretch;height:136px;font-size:25px;line-height:1.26;letter-spacing:-.025em;color:#a29594;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-start;overflow-wrap:anywhere}
+.live .say{justify-content:flex-end;padding-right:52px;-webkit-mask:linear-gradient(transparent,#000 34%);mask:linear-gradient(transparent,#000 34%)}
+.say b{font-weight:500;color:var(--ink)}
+canvas{width:calc(100% + 56px);height:170px;margin:4px -28px 0;flex:none}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.mic{position:relative;margin-top:auto;width:76px;height:76px;flex:none;border-radius:50%;display:grid;place-items:center;background:#fff;color:#0c0708;box-shadow:0 10px 30px rgba(40,0,6,.5);transition:transform .2s cubic-bezier(.2,.8,.3,1)}
+.mic::before,.mic::after{content:"";position:absolute;inset:0;border-radius:50%;border:1.5px solid #fff;opacity:0;pointer-events:none;animation:ring 3s cubic-bezier(.2,.6,.35,1) infinite}
+.mic::after{animation-delay:1.5s}
+.mic svg{animation:breathe 3s ease-in-out infinite}
+.mic .hum{animation:hum 1.5s ease-in-out infinite}
+@keyframes ring{0%{transform:scale(1);opacity:.55}80%,100%{transform:scale(1.65);opacity:0}}
+@keyframes breathe{50%{transform:scale(1.09)}}
+@keyframes hum{50%{transform:translateY(-1.2px)}}
+.mic:hover{transform:scale(1.05)}
+.mic:active{transform:scale(.96)}
+.mic svg{width:30px;height:30px}
+.mic .off,.live .mic .on{display:none}
+.live .mic .off{display:block}
+.label{margin-top:12px;font-weight:600;font-size:17px;line-height:1.3}
+.mute{position:absolute;top:22px;right:22px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#33282a;color:#fff;transition:background-color .2s}
+.mute:hover{background:#4a393c}
+.mute[aria-pressed=true]{background:#fff;color:#0c0708}
+.mute[hidden]{display:none}
+.mute svg{width:20px;height:20px}
+.mute .slash{opacity:0}
+.mute[aria-pressed=true] .slash{opacity:1}
+.under{position:relative;z-index:1;margin-top:20px;max-width:25em;text-align:center;font-size:15px}
+.status{min-height:1.5em;font-size:16px;font-weight:500}
+.note{margin-top:4px;color:#cbbfbd;text-wrap:pretty}
+@media (max-width:1100px){main{grid-template:"intro" auto "call" auto "guide" auto/minmax(0,1fr);padding-block:36px 48px}.call{margin-top:32px}.card{height:476px}.arc{top:270px;width:560px;-webkit-mask:linear-gradient(rgba(0,0,0,.35),#000 35%,transparent 62%);mask:linear-gradient(rgba(0,0,0,.35),#000 35%,transparent 62%)}canvas{height:140px}.guide{margin-top:56px;position:relative;z-index:1}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <main>
-<section class="call">
+<section class="intro">
 <h1>Talk to Tara about a faulty product</h1>
 <p class="lead">Tara is an AI voice agent. She checks your warranty and books a free replacement pickup, in English or Hindi.</p>
-<bolna-widget agent-id="909d2f77-34b1-40b9-8c07-cf42ee3baf78" public-key="pk_f4f828bf5c4c7ba31c096eaca41a8629" variant="card" heading="Call Tara" subheading="Allow the microphone when asked" color="#c8202f"></bolna-widget>
-<p class="status" role="status" aria-live="polite"></p>
+</section>
+<section class="call" aria-label="Call Tara">
+<div class="arc" aria-hidden="true"></div>
+<div class="card">
+<p class="say">Say “My Airdopes have <b>no sound”</b></p>
+<button class="mute" type="button" aria-label="Mute microphone" aria-pressed="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/><path class="slash" d="M4 4l16 16"/></svg></button>
+<canvas aria-hidden="true"></canvas>
+<button class="mic" type="button" aria-labelledby="label"><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect class="hum" x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<span class="label" id="label">Call Tara</span>
+</div>
+<div class="under">
+<p class="status" role="status">Allow the microphone when asked.</p>
 <p class="note">Student project for a Mesa School of Business assessment. This is not boAt's official support line, and every order here is test data. Calls end after 4 minutes.</p>
+</div>
 </section>
 <section class="guide">
 <h2>Use these test details</h2>
@@ -60,12 +105,62 @@ dd{margin:0;font-variant-numeric:tabular-nums}
 </ul>
 </section>
 </main>
+<script src="https://cdn.jsdelivr.net/gh/bolna-ai/web-call@v3.2.0/dist/bolna-web-call.min.js" integrity="sha384-1zt/+hvN2dllTTC9DPNXfPrzLlCGtAgGX7sMObcI0t2LOW2juqMWBREw8ggQy0sN" crossorigin="anonymous"></script>
 <script>
-const w=document.querySelector("bolna-widget"),s=document.querySelector(".status");
-w.addEventListener("call-start",()=>s.textContent="Connected. Tara is listening.");
-w.addEventListener("call-end",()=>s.textContent="Call ended. Press the button to call again.");
-w.addEventListener("error",e=>{s.textContent="The call could not start. Check that the microphone is allowed, then try again.";console.warn("call error:",e.detail&&e.detail.code)});
+const $=q=>document.querySelector(q),card=$(".card"),mic=$(".mic"),mute=$(".mute"),label=$(".label"),status=$(".status"),say=$(".say"),idleSay=say.innerHTML;
+const ERR={microphone_denied:"The microphone is blocked. Allow it in the address bar, then try again.",at_capacity:"All lines are busy. Try again in a minute."};
+let call=null,level=0,failed=false;
+
+function show(live,text,msg){card.classList.toggle("live",live);label.textContent=text;status.textContent=msg;if(!live){mute.hidden=true;mute.setAttribute("aria-pressed","false");level=0}}
+function caption(){
+  const line=call&&call.getTranscript().filter(t=>t.text).pop();
+  if(!line)return;
+  const words=line.text.trim().split(/\s+/),last=document.createElement("b"),box=document.createElement("span");
+  last.textContent=words.splice(-3).join(" ");
+  box.append(words.length?words.join(" ")+" ":"",last);
+  say.replaceChildren(box);
+}
+function done(msg){const c=call;call=null;show(false,"Call Tara",msg);say.innerHTML=idleSay;if(c)c.stop().catch(()=>{})}
+
+mic.addEventListener("click",async()=>{
+  if(call){done("Call ended. Press the button to call again.");return}
+  if(!window.BolnaWebCall){status.textContent="The call could not load. Refresh the page and try again.";return}
+  failed=false;
+  const c=call=new BolnaWebCall({publicKey:"pk_f4f828bf5c4c7ba31c096eaca41a8629",agentId:"909d2f77-34b1-40b9-8c07-cf42ee3baf78",transcript:"interim"});
+  show(true,"Cancel","Connecting…");
+  c.on("call-start",()=>{if(call!==c)return;show(true,"End call","Connected. Tara is listening.");mute.hidden=false});
+  c.on("volume-level",v=>{if(call===c)level=v});
+  c.on("transcript",()=>{if(call===c)caption()});
+  c.on("call-end",()=>{if(call===c&&!failed)done("Call ended. Press the button to call again.")});
+  c.on("error",e=>{if(call!==c)return;failed=true;console.warn("call error:",e.code);done(ERR[e.code]||"The call could not start. Check your connection and microphone, then try again.")});
+  try{await c.start()}catch(e){if(call===c)done(ERR[e&&e.code]||"The call could not start. Check your connection and microphone, then try again.")}
+});
+mute.addEventListener("click",()=>{if(!call)return;const m=!call.isMuted();call.setMuted(m);mute.setAttribute("aria-pressed",m);status.textContent=m?"Your microphone is muted.":"Connected. Tara is listening."});
+
+const cv=$("canvas"),g=cv.getContext("2d"),still=matchMedia("(prefers-reduced-motion:reduce)");
+const LINES=[[1,"#ff5a5f",.55,0],[-.95,"#e5162b",.9,.25],[.62,"#ff8d8a",.8,.6],[-.5,"#c9a5a3",.5,1],[.3,"#fff",1,1.5]];
+let amp=.62,raf=0;
+function size(){const r=devicePixelRatio||1;cv.width=cv.clientWidth*r;cv.height=cv.clientHeight*r;g.setTransform(r,0,0,r,0,0)}
+function draw(t){
+  const w=cv.clientWidth,h=cv.clientHeight,live=card.classList.contains("live");
+  amp+=((live?.3+Math.min(level*1.6,.7):.6+.16*Math.sin(t*.0011))-amp)*.12;
+  g.clearRect(0,0,w,h);
+  for(const [a,color,alpha,shift] of LINES){
+    g.beginPath();
+    for(let x=0;x<=w;x+=3){
+      const u=x/w*2-1,env=Math.pow(Math.cos(u*Math.PI/2),2.2);
+      const y=h/2+Math.sin(u*7.4+1.57+shift*.5+t*(live?.0026:.0015)*(1+shift*.15))*env*a*amp*h*.44;
+      x?g.lineTo(x,y):g.moveTo(x,y);
+    }
+    const fade=g.createLinearGradient(0,0,w,0);
+    fade.addColorStop(0,"transparent");fade.addColorStop(.2,color);fade.addColorStop(.8,color);fade.addColorStop(1,"transparent");
+    g.globalAlpha=alpha;g.strokeStyle=fade;g.lineWidth=color==="#fff"?2.4:1.6;g.shadowColor=color==="#fff"?"#ff4a55":color;g.shadowBlur=color==="#fff"?14:6;g.stroke();
+  }
+  g.globalAlpha=1;
+}
+function loop(t){draw(t);raf=requestAnimationFrame(loop)}
+function run(){cancelAnimationFrame(raf);size();still.matches?draw(0):raf=requestAnimationFrame(loop)}
+addEventListener("resize",run);still.addEventListener("change",run);run();
 </script>
-<script src="https://cdn.jsdelivr.net/gh/bolna-ai/web-call@v3.2.0/dist/bolna-widget.min.js" async></script>
 </body>
 </html>
