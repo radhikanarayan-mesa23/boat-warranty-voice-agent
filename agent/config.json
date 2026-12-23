@@ -182,7 +182,7 @@
         },
         "hangup_after_LLMCall": true,
         "interruptible_hangup_message": true,
-        "call_cancellation_prompt": "End the call when any of these is true: the assistant has just said it is transferring the call to a specialist; the assistant has just said a specialist will contact the caller and thanked them for calling; the caller has said goodbye or that they need nothing else (for example no, that is all, bas, nahi, theek hai dhanyavaad) and the assistant has replied. Do not end the call if the assistant's last message asked a question the caller has not answered, for example whether they would like to speak to a specialist, or if a tool result still has to be told.",
+        "call_cancellation_prompt": "End the call when any of these is true: the caller has said goodbye, or has answered that they need nothing else (for example no, that is all, bas, nahi, theek hai dhanyavaad); a ticket has been raised, the assistant asked whether they would like to speak to a specialist, and the caller has answered with a clear yes or a clear no; the assistant has said it is transferring the call to a specialist. Do not end the call if the caller's answer was unclear (maybe, hmm, okay), if the assistant has just asked a question the caller has not answered, or if a tool result still has to be told.",
         "call_hangup_message": {
           "en": "Take care.",
           "hi": "अपना ख़याल रखिए।"
