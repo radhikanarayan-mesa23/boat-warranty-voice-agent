@@ -131,7 +131,7 @@
                 "stream": true,
                 "encoding": "linear16",
                 "sampling_rate": 16000,
-                "endpointing": 250,
+                "endpointing": 700,
                 "keywords": "boAt,Airdopes,Rockerz,Stone,Wave Call,neckband,earbuds,pincode,warranty,replacement",
                 "fallbacks": [
                   {

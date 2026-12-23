@@ -13,9 +13,9 @@
 <h2>What the tests show</h2>
 <ul>
 <li>All 13 required cases pass in text chat, with real tool calls in Bolna's logs. All six tools ran.</li>
-<li>By voice: one full booking and one specialist handoff. The handoff call saved a wrong mobile number; that is fixed and retested in chat.</li>
-<li>Reply delay across both calls: about 2.1 seconds median, 3.1 worst. The target is 1.5, so this is missed.</li>
-<li>Not tested: phone calls and Hindi by voice.</li>
+<li>By voice: bookings in English and Hindi, and one handoff. Voice tests found a wrong mobile number on a ticket (fixed, retested in chat) and digits lost in Hindi (fixed, passes by voice).</li>
+<li>Reply delay on four English calls: 2.1 to 2.7 seconds median, about 3.3 worst. The target is 1.5, so this is missed.</li>
+<li>Not tested: phone calls, and the handoff in Hindi.</li>
 </ul>
 <h2>The business case (estimates)</h2>
 <table border="1"><tr><th>10,000 calls a month</th><th>Today</th><th>With Tara</th></tr>
@@ -25,6 +25,5 @@
 <h2>The ask</h2>
 <p>A four-week pilot on 10% of warranty calls. Go if 60% or more are resolved without a person, with no privacy leaks and no bookings without a yes. Any leak pauses the pilot that day.</p>
 <h2>Links</h2>
-<p>Call Tara: <a href="https://radhikanarayan-mesa23.github.io/boat-warranty-call/">radhikanarayan-mesa23.github.io/boat-warranty-call</a><br>
-Eval set: <a href="https://docs.google.com/spreadsheets/d/1IVpY56yo7UVGu-VJ2nZSEhSpxZAyTlg1Y_kB2EoC82A/edit">Google Sheet</a></p>
+<p>Call Tara: <a href="https://radhikanarayan-mesa23.github.io/boat-warranty-call/">radhikanarayan-mesa23.github.io/boat-warranty-call</a> | Recordings: <a href="https://drive.google.com/file/d/1RroTVfjOS8C-ftkR8Y5QmIcw5Ib6ZrE0/view">60 seconds</a>, <a href="https://drive.google.com/file/d/1k8QFasvWgDVAHX4cv-4R4_k8T5utGx2-/view">full call</a> | Eval set: <a href="https://docs.google.com/spreadsheets/d/1IVpY56yo7UVGu-VJ2nZSEhSpxZAyTlg1Y_kB2EoC82A/edit">Google Sheet</a></p>
 </body></html>

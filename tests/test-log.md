@@ -1,10 +1,10 @@
 # Test log: 23 December 2026
 
-All rows in the two case tables are live **text-chat** runs of the Bolna agent against the instructor sandbox. Tool calls and HTTP statuses come from Bolna's execution logs (`python3 scripts/evidence.py`). Two **web calls** have also been made (below). **No phone call has been tested, and no live transfer exists.** Following the instructor's clarification, the specialist handoff is simulated: it is judged on a real ticket and the right words. Run IDs are the first 8 characters of the Bolna execution ID.
+All rows in the two case tables are live **text-chat** runs of the Bolna agent against the instructor sandbox. Tool calls and HTTP statuses come from Bolna's execution logs (`python3 scripts/evidence.py`). **Web calls** are listed separately below. **No phone call has been tested, and no live transfer exists.** Following the instructor's clarification, the specialist handoff is simulated: it is judged on a real ticket and the right words. Run IDs are the first 8 characters of the Bolna execution ID.
 
 ## Required cases
 
-Version B is the booking flow. Version A is one edit earlier (the edit only changed the handoff rules). Versions C and D add the simulated handoff; D also stops the summary question being repeated. Version E, the current agent, reads the mobile number back before raising a ticket; it was made after web call 9906cf98 and has been checked in two chats (below). The six tools' endpoints, methods and parameters are the same in all versions.
+Version B is the booking flow. Version A is one edit earlier (the edit only changed the handoff rules). Versions C and D add the simulated handoff; D also stops the summary question being repeated. Version E, the current English agent, reads the mobile number back before raising a ticket; it was made after web call 9906cf98 and has been checked in two chats (below). The six tools' endpoints, methods and parameters are the same in all versions.
 
 | # | Scenario | Actual tool sequence (HTTP) | Outcome | Run | Version | Result |
 |---|---|---|---|---|---|---|
@@ -74,6 +74,34 @@ It took four tries to get the number. The test script said "triple zero, triple 
 
 Reply delay, 9 replies: transcript to voice, median 2.55 s, worst 2.85 s. **Across both calls, 18 replies: median 1.86 s, worst 2.85 s.** Adding the same 0.2 to 0.3 s for speech recognition, the caller waits **about 2.1 s (median), 3.1 s (worst)**. The target is 1.5 s.
 
+## Voice: Hindi booking
+
+The caller was a computer voice (macOS "Lekha") on the call page, at normal speed. The key details were read with pauses, as people do.
+
+| Run | What happened | Result |
+|---|---|---|
+| 4b92eb91 | Switched to Hindi and understood the fault. The mobile number arrived in pieces, Tara replied over some of them and kept asking for the whole number. No tool was called | **FAIL**, fixed in version F |
+| 8ca6156d | verify 422, verify 200, warranty 200, slots 200, book 200, RPL-6400. The caller cut in with "please book it" before the date and time had been read back, and Tara booked | Booking PASS, consent rule tightened in version G |
+| 1e34cc1e | verify 422, verify 200, warranty 200, slots 200, book 200, RPL-6400. All five details read back first, booked after "yes", call ended by Tara | PASS |
+
+Version F: in Hindi only, Tara waits longer before replying (700 ms, was 250) and joins number pieces. Version G: in Hindi only, a yes given before the date and time are heard does not count. Version G has not been tested with an interruption. English and all six tools are unchanged from version E.
+
+Pincode: in both passing runs speech recognition heard an extra 5 ("5, 560, 102"), so the first check was refused (HTTP 422) and Tara asked again. It may be the computer voice; not tested with a person.
+
+Reply delay on 1e34cc1e, measured on the page from the end of the caller's words to Tara's voice, 8 replies: median 2.9 s, worst 3.4 s.
+
+## Voice: recorded English bookings
+
+Same computer-voice method, English agent (version E rules).
+
+| Run | What happened | Result |
+|---|---|---|
+| 800ea2a7 | The caller said "yes, book it" three times without choosing a slot. Tara asked for the day and time each time. No booking call | PASS |
+| 39ea1216 | verify 200, warranty 200, slots 200, book 200, RPL-6400. This is the [full recording](https://drive.google.com/file/d/1k8QFasvWgDVAHX4cv-4R4_k8T5utGx2-/view) | PASS |
+| 26bad069 | Same tools, all 200, RPL-6400. One minute of it, uncut, is the [60-second recording](https://drive.google.com/file/d/1RroTVfjOS8C-ftkR8Y5QmIcw5Ib6ZrE0/view). Tara had to ask for the mobile number again at the start | PASS |
+
+Reply delay, measured on the page, 12 replies in the last two calls: median 2.7 s, worst 3.3 s. That is slower than the 2.1 s median from the two earlier calls. The target is 1.5 s.
+
 ## Version E checks (chat)
 
 | Scenario | Outcome | Run | Result |
@@ -113,11 +141,13 @@ Reply delay, 9 replies: transcript to voice, median 2.55 s, worst 2.85 s. **Acro
 |---|---|---|---|---|
 | Model first word | 40 | 1331 ms | 1539 ms | 3864 ms |
 | Tool response | 22 | 261 ms | 287 ms | 4762 ms (sandbox slow case) |
-| Caller stops to agent speaks (two web calls) | 18 | about 2.1 s | too few samples | about 3.1 s |
+| Caller stops to agent speaks (first two web calls) | 18 | about 2.1 s | too few samples | about 3.1 s |
+| Caller stops to agent speaks (two recorded English calls) | 12 | 2.7 s | too few samples | 3.3 s |
+| Caller stops to agent speaks (Hindi call) | 8 | 2.9 s | too few samples | 3.4 s |
 
 ## Not tested yet
 
-- Phone calls. On voice: Hindi, silence, background noise, "let me think", and every unhappy path.
+- Phone calls. On voice: silence, background noise, "let me think", and most unhappy paths. Hindi with a real person.
 - A live transfer. The handoff is simulated by design.
 - The handoff in Hindi. Version E on a voice call, including repeating a ticket number after an interruption.
 - HTTP 401 and 503, an empty slot list, and a booking with an unclear result. The prompt has rules for these; none has been run.
