@@ -6,7 +6,7 @@
 - [x] One specialist handoff by web call. It found a wrong-number bug, since fixed and retested in chat
 - [x] Eval set, test log, README, demo script
 - [x] Pitch deck, 10 slides
-- [ ] Section on slide 1
+- [x] Section B on slide 1
 - [ ] Deck and eval set shared as "anyone with the link can view"
 - [x] Web call link on slide 4: https://radhikanarayan-mesa23.github.io/boat-warranty-call/ (connects from a signed-out browser)
 - [ ] One full spoken call through that link
