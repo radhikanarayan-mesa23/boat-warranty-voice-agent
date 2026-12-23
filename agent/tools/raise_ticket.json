@@ -1,0 +1,48 @@
+{
+  "name": "raise_ticket",
+  "description": "Call this before any transfer to a human, or when you cannot solve the problem and the caller accepts a ticket: arrived damaged, wrong item, refund, angry caller, asks for a person, not covered, no pickup, failed verification or system error. Tell the caller your summary first. Call once per problem.",
+  "pre_call_message": {
+    "en": "I understand. Let me raise this with a specialist right away.",
+    "hi": "मैं समझती हूँ। मैं अभी यह विशेषज्ञ तक पहुँचाती हूँ।"
+  },
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "phone": {
+        "type": "string",
+        "description": "Caller's 10-digit mobile number, digits only."
+      },
+      "reason": {
+        "type": "string",
+        "description": "One of: damaged_on_arrival, wrong_item, refund_request, angry_customer, other."
+      },
+      "summary": {
+        "type": "string",
+        "description": "One or two sentences in English: what the caller said and what you already tried."
+      },
+      "order_id": {
+        "type": "string",
+        "description": "Order ID if known, for example BOAT-482303. Send an empty string if not known."
+      }
+    },
+    "required": [
+      "phone",
+      "reason",
+      "summary",
+      "order_id"
+    ]
+  },
+  "key": "custom_task",
+  "value": {
+    "method": "POST",
+    "param": {
+      "phone": "%(phone)s",
+      "reason": "%(reason)s",
+      "summary": "%(summary)s",
+      "order_id": "%(order_id)s"
+    },
+    "url": "${CLASS_API_BASE}/d2c/tickets",
+    "api_token": "Bearer ${CLASS_API_KEY}",
+    "headers": {}
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "name": "check_warranty",
+  "description": "Call this after a verified caller has said which order is faulty and what is wrong. Tells you if a free replacement is possible. Never offer a replacement unless eligible is true. Not for items that arrived damaged or wrong items.",
+  "pre_call_message": {
+    "en": "Let me check your warranty.",
+    "hi": "मैं आपकी वारंटी देखती हूँ।"
+  },
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "order_id": {
+        "type": "string",
+        "description": "Order ID from verify_customer, for example BOAT-482301."
+      },
+      "issue": {
+        "type": "string",
+        "description": "One of: no_sound, not_charging, bluetooth_pairing, battery_drain, physical_damage, water_damage. physical_damage if cracked or broken by the caller, water_damage if it got wet."
+      }
+    },
+    "required": [
+      "order_id",
+      "issue"
+    ]
+  },
+  "key": "custom_task",
+  "value": {
+    "method": "GET",
+    "param": {
+      "order_id": "%(order_id)s",
+      "issue": "%(issue)s"
+    },
+    "url": "${CLASS_API_BASE}/d2c/warranty",
+    "api_token": "Bearer ${CLASS_API_KEY}",
+    "headers": {}
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "name": "verify_customer",
+  "description": "Call this first, as soon as the caller has given both a mobile number and a delivery pincode. Returns whether they are verified, and their orders. If verified is false, ask for the pincode again and share nothing.",
+  "pre_call_message": {
+    "en": "Thank you. One moment while I find your details.",
+    "hi": "धन्यवाद। एक पल दीजिए, मैं आपकी जानकारी देखती हूँ।"
+  },
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "phone": {
+        "type": "string",
+        "description": "Caller's 10-digit mobile number, digits only, for example 9200000301."
+      },
+      "pincode": {
+        "type": "string",
+        "description": "6-digit delivery pincode the caller said, digits only, for example 560102."
+      }
+    },
+    "required": [
+      "phone",
+      "pincode"
+    ]
+  },
+  "key": "custom_task",
+  "value": {
+    "method": "GET",
+    "param": {
+      "phone": "%(phone)s",
+      "pincode": "%(pincode)s"
+    },
+    "url": "${CLASS_API_BASE}/d2c/customers",
+    "api_token": "Bearer ${CLASS_API_KEY}",
+    "headers": {}
+  }
+}

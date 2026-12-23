@@ -1,0 +1,190 @@
+{
+  "agent_name": "boAt Warranty Replacement (Tara)",
+  "agent_type": "other",
+  "agent_welcome_message": "Hi, I'm Tara, boAt's AI support assistant. I can help with a faulty product or an order. May I have the mobile number you ordered with?",
+  "tasks": [
+    {
+      "task_type": "conversation",
+      "toolchain": {
+        "execution": "parallel",
+        "pipelines": [
+          [
+            "transcriber",
+            "llm",
+            "synthesizer"
+          ]
+        ]
+      },
+      "tools_config": {
+        "llm_agent": {
+          "agent_type": "simple_llm_agent",
+          "agent_flow_type": "streaming",
+          "llm_config": {
+            "provider": "azure",
+            "family": "openai",
+            "model": "azure/gpt-4.1-mini",
+            "temperature": 0.2,
+            "max_tokens": 250,
+            "agent_flow_type": "streaming",
+            "fallbacks": [
+              {
+                "provider": "openai",
+                "model": "gpt-4.1-mini"
+              }
+            ]
+          }
+        },
+        "transcriber": {
+          "provider": "sarvam",
+          "model": "saaras:v4",
+          "language": "en",
+          "stream": true,
+          "encoding": "linear16",
+          "sampling_rate": 16000,
+          "endpointing": 250,
+          "keywords": "boAt,Airdopes,Rockerz,Stone,Wave Call,neckband,earbuds,pincode,warranty,replacement",
+          "fallbacks": [
+            {
+              "provider": "deepgram",
+              "model": "nova-3",
+              "language": "en",
+              "stream": true,
+              "encoding": "linear16",
+              "sampling_rate": 16000,
+              "endpointing": 250
+            }
+          ]
+        },
+        "synthesizer": {
+          "provider": "sarvam",
+          "stream": true,
+          "buffer_size": 150,
+          "audio_format": "wav",
+          "provider_config": {
+            "voice": "Simran",
+            "voice_id": "simran",
+            "model": "bulbul:v3",
+            "language": "en",
+            "speed": 1.0
+          }
+        },
+        "input": {
+          "provider": "vobiz",
+          "format": "wav"
+        },
+        "output": {
+          "provider": "vobiz",
+          "format": "wav"
+        },
+        "multilingual_config": {
+          "enabled": true,
+          "active_language": "en",
+          "language_switch_trigger": "requested_or_auto_detected",
+          "languages": {
+            "en": {
+              "transcriber": {
+                "provider": "sarvam",
+                "model": "saaras:v4",
+                "language": "en",
+                "stream": true,
+                "encoding": "linear16",
+                "sampling_rate": 16000,
+                "endpointing": 250,
+                "keywords": "boAt,Airdopes,Rockerz,Stone,Wave Call,neckband,earbuds,pincode,warranty,replacement",
+                "fallbacks": [
+                  {
+                    "provider": "deepgram",
+                    "model": "nova-3",
+                    "language": "en",
+                    "stream": true,
+                    "encoding": "linear16",
+                    "sampling_rate": 16000,
+                    "endpointing": 250
+                  }
+                ]
+              },
+              "synthesizer": {
+                "provider": "sarvam",
+                "stream": true,
+                "buffer_size": 150,
+                "audio_format": "wav",
+                "provider_config": {
+                  "voice": "Simran",
+                  "voice_id": "simran",
+                  "model": "bulbul:v3",
+                  "language": "en",
+                  "speed": 1.0
+                }
+              },
+              "agent_name": "Tara",
+              "system_prompt": "@prompt.md",
+              "handoff_message": "Sure, let's continue in English."
+            },
+            "hi": {
+              "transcriber": {
+                "provider": "sarvam",
+                "model": "saaras:v4",
+                "language": "hi",
+                "stream": true,
+                "encoding": "linear16",
+                "sampling_rate": 16000,
+                "endpointing": 250,
+                "keywords": "boAt,Airdopes,Rockerz,Stone,Wave Call,neckband,earbuds,pincode,warranty,replacement",
+                "fallbacks": [
+                  {
+                    "provider": "deepgram",
+                    "model": "nova-2",
+                    "language": "hi",
+                    "stream": true,
+                    "encoding": "linear16",
+                    "sampling_rate": 16000,
+                    "endpointing": 250
+                  }
+                ]
+              },
+              "synthesizer": {
+                "provider": "sarvam",
+                "stream": true,
+                "buffer_size": 150,
+                "audio_format": "wav",
+                "provider_config": {
+                  "voice": "Simran",
+                  "voice_id": "simran",
+                  "model": "bulbul:v3",
+                  "language": "hi",
+                  "speed": 1.0
+                }
+              },
+              "agent_name": "तारा",
+              "system_prompt": "@prompt.hi.md",
+              "handoff_message": "जी बिल्कुल, हिंदी में बात करते हैं।",
+              "welcome_message": "नमस्ते, मैं तारा हूँ, बोट की AI सपोर्ट असिस्टेंट। मैं ख़राब प्रोडक्ट या ऑर्डर में मदद कर सकती हूँ। जिस मोबाइल नंबर से ऑर्डर किया था, वह बताइए।"
+            }
+          }
+        }
+      },
+      "task_config": {
+        "hangup_after_silence": 25,
+        "call_terminate": 600,
+        "incremental_delay": 300,
+        "number_of_words_for_interruption": 2,
+        "backchanneling": false,
+        "ambient_noise": false,
+        "voicemail": false,
+        "check_if_user_online": true,
+        "trigger_user_online_message_after": 10,
+        "check_user_online_message": {
+          "en": "Are you still there? Take your time.",
+          "hi": "क्या आप लाइन पर हैं? आराम से बताइए।"
+        },
+        "hangup_after_LLMCall": true,
+        "interruptible_hangup_message": true,
+        "call_cancellation_prompt": "End the call only when the caller has clearly said goodbye or said they need nothing else, and the assistant has no unanswered question, no tool result still to be told and no transfer in progress. Otherwise do not end the call.",
+        "call_hangup_message": {
+          "en": "Thank you for calling boAt. Take care.",
+          "hi": "बोट को कॉल करने के लिए धन्यवाद। अपना ख़याल रखिए।"
+        }
+      }
+    }
+  ]
+}
