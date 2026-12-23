@@ -7,7 +7,8 @@
 - [x] Pitch deck, 10 slides
 - [ ] Section on slide 1
 - [ ] Deck and eval set shared as "anyone with the link can view"
-- [ ] Web call link, tested in a private window, then added to slide 4
+- [x] Web call link on slide 4: https://radhikanarayan-mesa23.github.io/boat-warranty-call/ (connects from a signed-out browser)
+- [ ] One full spoken call through that link
 - [ ] 60-second recording, then added to slide 4
 - [ ] Folder with prompt, tool JSON and test log
 - [ ] GitHub repo made public

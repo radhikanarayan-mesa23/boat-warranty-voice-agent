@@ -26,6 +26,12 @@ Keys live only in `.env`, which is not in this repo. It needs `BOLNA_API_KEY`, `
 
 Tara should read out a replacement number and "10 AM to 1 PM".
 
+## Call Tara
+
+https://radhikanarayan-mesa23.github.io/boat-warranty-call/
+
+No sign-in needed. Bolna has no built-in share link, so `call-page/index.html` uses Bolna's own web widget with a public web key. That key can only start calls, only from that site, up to 20 a day and 4 minutes each.
+
 ## Specialist handoff
 
 1. Confirm a one-sentence summary once.
