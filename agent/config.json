@@ -182,7 +182,7 @@
         },
         "hangup_after_LLMCall": true,
         "interruptible_hangup_message": true,
-        "call_cancellation_prompt": "End the call only when the caller has clearly said goodbye or said they need nothing else, and the assistant has no unanswered question, no tool result still to be told and no transfer in progress. Otherwise do not end the call.",
+        "call_cancellation_prompt": "End the call when the caller has said goodbye, or has answered that they need nothing else (for example no, that is all, bas, nahi, theek hai dhanyavaad), or the assistant has said a final goodbye. Do not end the call if the assistant has just asked a question the caller has not answered, if a tool result still has to be told, or if a transfer is in progress.",
         "call_hangup_message": {
           "en": "Thank you for calling boAt. Take care.",
           "hi": "बोट को कॉल करने के लिए धन्यवाद। अपना ख़याल रखिए।"

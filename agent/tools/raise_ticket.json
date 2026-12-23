@@ -2,8 +2,8 @@
   "name": "raise_ticket",
   "description": "Call this before any transfer to a human, or when you cannot solve the problem and the caller accepts a ticket: arrived damaged, wrong item, refund, angry caller, asks for a person, not covered, no pickup, failed verification or system error. Tell the caller your summary first. Call once per problem. Needs only a mobile number the caller has actually said. NEVER call with phone blank: ask for the number first. No pincode or verification is needed.",
   "pre_call_message": {
-    "en": "I understand. Let me raise this with a specialist right away.",
-    "hi": "मैं समझती हूँ। मैं अभी यह विशेषज्ञ तक पहुँचाती हूँ।"
+    "en": "I understand. I am raising a ticket for you now.",
+    "hi": "मैं समझती हूँ। मैं अभी आपके लिए टिकट बना रही हूँ।"
   },
   "parameters": {
     "type": "object",
