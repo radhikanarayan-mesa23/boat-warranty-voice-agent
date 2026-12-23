@@ -10,7 +10,7 @@
     "properties": {
       "phone": {
         "type": "string",
-        "description": "Caller's 10-digit mobile number, digits only."
+        "description": "Exactly 10 digits, no more: the number you last read back and the caller confirmed. Ignore earlier attempts. Check the length as 5 + 5 digits, for example 92000 00302, and send it without the space."
       },
       "reason": {
         "type": "string",

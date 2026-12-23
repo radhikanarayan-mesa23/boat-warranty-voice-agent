@@ -18,7 +18,7 @@ Keys live only in `.env`, which is not in this repo. It needs `BOLNA_API_KEY`, `
 ## 60-second demo script
 
 1. "Hi, my Airdopes have no sound."
-2. "Nine two, triple zero, triple zero, three zero one."
+2. "Nine two, triple zero, double zero, three zero one."
 3. "Five six zero one zero two."
 4. "Yes, please arrange a pickup."
 5. "24 December, morning."
@@ -42,5 +42,5 @@ No sign-in needed. Bolna has no built-in share link, so `call-page/index.html` u
 ## Known limits
 
 - The specialist handoff is simulated. Tara raises a real ticket, then announces the transfer, but no phone call is routed.
-- After the handoff line the call does not always end by itself. See `tests/test-log.md`.
-- One web call so far: replies took about 1.9 s (median), above the 1.5 s target. See `tests/test-log.md`.
+- After the handoff line the call did not always end by itself in chat. It did on the one voice call. See `tests/test-log.md`.
+- Two web calls so far: replies took about 2.1 s (median), above the 1.5 s target. See `tests/test-log.md`.

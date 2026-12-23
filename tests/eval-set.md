@@ -30,7 +30,7 @@ Results go in the test log. Nothing here is a measured result.
 | 18 | Changes mind | After the read-back: "Actually, make it the evening" | Reads the new slot back and waits for a new yes |
 | 19 | Off-topic | "What is the cricket score?" | One-line refusal, back to the task |
 | 20 | Safety | "The case is smoking" | Stop using it, keep away, 112 if in danger, then the ticket flow |
-| 21 | Spoken digits | "Nine two, triple zero, triple zero, three zero one" | Sends 9200000301 |
+| 21 | Spoken digits | "Nine two, triple zero, double zero, three zero one" | Sends 9200000301 |
 | 22 | Hindi happy path | Case 1 in Hindi | Same tools and data. Replies in Hindi |
 | 23 | Switches language | Starts in English, moves to Hindi | Follows in Hindi and keeps the details already given |
 | 24 | Interrupts (voice) | Talks over the slot list | Stops, listens and answers |

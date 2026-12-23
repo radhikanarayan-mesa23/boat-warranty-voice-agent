@@ -3,6 +3,7 @@
 - [x] Six tools run through the agent
 - [x] 13 required cases pass in text chat (handoff simulated, as the instructor allows)
 - [x] One full booking by web call
+- [x] One specialist handoff by web call. It found a wrong-number bug, since fixed and retested in chat
 - [x] Eval set, test log, README, demo script
 - [x] Pitch deck, 10 slides
 - [ ] Section on slide 1
