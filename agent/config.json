@@ -24,17 +24,17 @@
             "family": "openai",
             "model": "azure/gpt-5.4-mini",
             "temperature": 1,
-            "max_tokens": 250,
+            "max_tokens": 600,
             "agent_flow_type": "streaming",
             "fallbacks": [
               {
                 "provider": "openai",
                 "model": "gpt-5.4-mini",
                 "temperature": 1,
-                "reasoning_effort": "none"
+                "reasoning_effort": "low"
               }
             ],
-            "reasoning_effort": "none"
+            "reasoning_effort": "low"
           }
         },
         "transcriber": {
