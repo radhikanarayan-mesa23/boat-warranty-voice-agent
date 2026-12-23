@@ -1,6 +1,6 @@
 {
   "name": "verify_customer",
-  "description": "Call this first, as soon as the caller has given both a mobile number and a delivery pincode. Returns whether they are verified, and their orders. If verified is false, ask for the pincode again and share nothing. After it succeeds: if the caller already named a product type in any language (earbuds, ईयरबड्स, speaker, स्पीकर) that matches one order, treat that as their order and call check_warranty now instead of asking which order, even if the message suggests asking.",
+  "description": "Call this first, as soon as the caller has given both a mobile number and a delivery pincode. Returns whether they are verified, and their orders. If verified is false, ask for the pincode again and share nothing. After it succeeds: if the caller already named a product type in any language (earbuds, ईयरबड्स, speaker, स्पीकर) that matches one order, treat that as their order and call check_warranty now instead of asking which order, even if the message suggests asking. Never call with either value blank.",
   "pre_call_message": {
     "en": "Thank you. One moment while I find your details.",
     "hi": "धन्यवाद। एक पल दीजिए, मैं आपकी जानकारी देखती हूँ।"
