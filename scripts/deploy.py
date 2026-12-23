@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 ENV_FILE = ROOT / ".env"
 API = "https://api.bolna.ai/v2/agent"
 TOOL_ORDER = ["verify_customer", "get_order_status", "check_warranty", "get_pickup_slots",
-              "book_replacement", "raise_ticket", "transfer_to_human"]
+              "book_replacement", "raise_ticket"]
 
 
 def load_env():
@@ -41,9 +41,6 @@ def build(env):
         lang["system_prompt"] = (agent / lang["system_prompt"].lstrip("@")).read_text()
     tools, params = [], {}
     for name in TOOL_ORDER:
-        if name == "transfer_to_human" and not env.get("TRANSFER_NUMBER"):
-            print("WARNING: TRANSFER_NUMBER is empty, so the human transfer tool is left out.")
-            continue
         tool = json.loads(fill((agent / "tools" / f"{name}.json").read_text(), env))
         params[name] = tool.pop("value")
         tools.append(tool)
