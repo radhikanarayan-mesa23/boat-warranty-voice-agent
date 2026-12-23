@@ -12,6 +12,6 @@
 - [ ] One full spoken call through that link
 - [ ] 60-second recording, then added to slide 4
 - [x] One-pager folder (prompt, tool JSON, test log): https://drive.google.com/drive/folders/1jIYGDVVS0IfOqJLjZMpCH6rIpaou5cUY
-- [ ] GitHub repo made public
+- [x] GitHub repo made public
 - [ ] Bolna API key with 30-day expiry, pasted only in the form
 - [ ] Claude history link
