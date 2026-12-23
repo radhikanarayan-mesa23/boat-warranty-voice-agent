@@ -29,4 +29,4 @@ Tara should read out a replacement number and "10 AM to 1 PM".
 ## Known limits
 
 - Transfer to a human is switched off until `TRANSFER_NUMBER` is set.
-- Voice behaviour and call latency are not measured yet. See the end of `tests/test-log.md`.
+- One web call so far: replies took about 1.9 s (median), above the 1.5 s target. See `tests/test-log.md`.

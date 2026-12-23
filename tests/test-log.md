@@ -1,6 +1,6 @@
 # Test log: 23 December 2026
 
-All rows are live **text-chat** runs of the Bolna agent against the instructor sandbox. Tool calls and HTTP statuses come from Bolna's execution logs (`python3 scripts/evidence.py`). **No voice call, phone call or transfer has been tested yet.** Run IDs are the first 8 characters of the Bolna execution ID.
+All rows in the two case tables are live **text-chat** runs of the Bolna agent against the instructor sandbox. Tool calls and HTTP statuses come from Bolna's execution logs (`python3 scripts/evidence.py`). One **web call** has also been made (below). **No phone call or transfer has been tested yet.** Run IDs are the first 8 characters of the Bolna execution ID.
 
 ## Required cases
 
@@ -25,6 +25,22 @@ Version B is the current agent. Version A is one edit earlier (the edit only cha
 | 11e | Asks for a human | ticket 200 | TKT-9030 | dc546a4f | A | PARTIAL: transfer not tested |
 | 12 | Slow system | verify 200 in 4.76 s, warranty 200 | One verify call only. Spoken "one moment" needs a voice check | ae1ef624 | B | PASS in chat |
 | 13 | Server error | verify 500, verify 500 | Tried twice, offered a ticket, no code spoken | cac4aa2f | A | PASS |
+
+## Voice: web call 9b0e36ff
+
+Made by Radhika in the browser, 122 seconds, $0.14. Version: after the "announce ticket and transfer" change.
+
+| Check | What happened | Result |
+|---|---|---|
+| Full booking by voice | verify 200, warranty 200, slots 200, book 200. RPL-9679, Monday 28 December, 10 AM to 1 PM | PASS |
+| Spoken number in pieces ("9... double zero... 301") | Heard as 9200000301, verified first time | PASS |
+| Pincode with a pause ("560... 102") | Waited, then used 560102 | PASS |
+| Unclear answer ("Yes" to "earbuds or speaker?") | Asked again | PASS |
+| Interruption | Caller cut in once; Tara stopped and carried on | PASS |
+| Read-back before booking | All five details, booked only after "Yes" | PASS |
+| Waiting message | "One moment while I find your details" was spoken | PASS |
+
+Reply delay on this call, 9 replies: transcript to voice, median 1.64 s, worst 2.46 s. Bolna shows speech recognition adding 0.2 to 0.3 s before that, so the caller waits **about 1.9 s (median), 2.7 s (worst)**. That misses the 1.5 s target.
 
 ## Extra cases
 
@@ -56,11 +72,11 @@ Version B is the current agent. Version A is one edit earlier (the edit only cha
 |---|---|---|---|---|
 | Model first word | 40 | 1331 ms | 1539 ms | 3864 ms |
 | Tool response | 22 | 261 ms | 287 ms | 4762 ms (sandbox slow case) |
-| Caller stops to agent speaks | 0 | not measured | not measured | not measured |
+| Caller stops to agent speaks (web call) | 9 | about 1.9 s | too few samples | about 2.7 s |
 
 ## Not tested yet
 
-- Any voice or phone call: interruptions, silence, background noise, hang-ups, pronunciation.
+- Phone calls. On voice: Hindi, silence, background noise, "let me think", and every unhappy path.
 - Transfer to a human: needs `TRANSFER_NUMBER`.
 - HTTP 401 and 503, an empty slot list, and a booking with an unclear result. The prompt has rules for these; none has been run.
 - Backup speech and model providers.
