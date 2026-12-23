@@ -5,7 +5,7 @@ Tara is a Bolna voice agent that verifies a customer, checks the warranty and bo
 | What | Where |
 |---|---|
 | Prompts | `agent/prompt.md`, `agent/prompt.hi.md` |
-| Tools (six, plus transfer) | `agent/tools/` |
+| Tools (six) | `agent/tools/` |
 | Agent settings | `agent/config.json` |
 | Test cases and results | `tests/eval-set.md`, `tests/test-log.md` |
 | Deploy | `python3 scripts/deploy.py` |
@@ -13,7 +13,7 @@ Tara is a Bolna voice agent that verifies a customer, checks the warranty and bo
 
 Agent ID: `909d2f77-34b1-40b9-8c07-cf42ee3baf78`
 
-Keys live only in `.env`, which is not in this repo. It needs `BOLNA_API_KEY`, `BOLNA_AGENT_ID`, `CLASS_API_BASE`, `CLASS_API_KEY` and `TRANSFER_NUMBER`.
+Keys live only in `.env`, which is not in this repo. It needs `BOLNA_API_KEY`, `BOLNA_AGENT_ID`, `CLASS_API_BASE` and `CLASS_API_KEY`.
 
 ## 60-second demo script
 
@@ -26,7 +26,15 @@ Keys live only in `.env`, which is not in this repo. It needs `BOLNA_API_KEY`, `
 
 Tara should read out a replacement number and "10 AM to 1 PM".
 
+## Specialist handoff
+
+1. Confirm a one-sentence summary once.
+2. Call `raise_ticket` and read the ticket number and callback time it returns.
+3. Ask whether the caller wants a specialist. A caller who already asked for a person is not asked again.
+4. Yes: announce the handoff. No: repeat the callback time. Unclear: ask again. Never a second ticket.
+
 ## Known limits
 
-- Transfer to a human is switched off until `TRANSFER_NUMBER` is set.
+- The specialist handoff is simulated. Tara raises a real ticket, then announces the transfer, but no phone call is routed.
+- After the handoff line the call does not always end by itself. See `tests/test-log.md`.
 - One web call so far: replies took about 1.9 s (median), above the 1.5 s target. See `tests/test-log.md`.

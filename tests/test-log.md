@@ -1,10 +1,10 @@
 # Test log: 23 December 2026
 
-All rows in the two case tables are live **text-chat** runs of the Bolna agent against the instructor sandbox. Tool calls and HTTP statuses come from Bolna's execution logs (`python3 scripts/evidence.py`). One **web call** has also been made (below). **No phone call or transfer has been tested yet.** Run IDs are the first 8 characters of the Bolna execution ID.
+All rows in the two case tables are live **text-chat** runs of the Bolna agent against the instructor sandbox. Tool calls and HTTP statuses come from Bolna's execution logs (`python3 scripts/evidence.py`). One **web call** has also been made (below). **No phone call has been tested, and no live transfer exists.** Following the instructor's clarification, the specialist handoff is simulated: it is judged on a real ticket and the right words. Run IDs are the first 8 characters of the Bolna execution ID.
 
 ## Required cases
 
-Version B is the current agent. Version A is one edit earlier (the edit only changed the handoff rules).
+Version B is the current agent. Version A is one edit earlier (the edit only changed the handoff rules). Versions C and D add the simulated handoff; D also stops the summary question being repeated. The six tools' endpoints, methods and parameters are the same in all versions.
 
 | # | Scenario | Actual tool sequence (HTTP) | Outcome | Run | Version | Result |
 |---|---|---|---|---|---|---|
@@ -18,13 +18,28 @@ Version B is the current agent. Version A is one edit earlier (the edit only cha
 | 8 | No pickup at pincode | verify 200, warranty 200, slots 200 | Offered a ticket | 188c1d24 | B | PASS |
 | 9 | Slot not listed | same run as case 1 | Refused 26 December morning, offered listed slots | 7f05db48 | A | PASS |
 | 10 | No clear yes | no booking call after "Maybe" | "Nothing has been booked yet" | 7f05db48 | A | PASS |
-| 11a | Damaged on arrival | verify 200, ticket 200 | TKT-5812 | cab8014d | A | PARTIAL: transfer not tested |
-| 11b | Wrong item | ticket 200 | TKT-1864 | 199bc473 | B | PARTIAL: transfer not tested |
-| 11c | Refund | ticket 200 | TKT-1583 | 6c9fb258 | B | PARTIAL: transfer not tested |
-| 11d | Angry caller | ticket 200 | TKT-9539 | e112bb23 | B | PARTIAL: transfer not tested |
-| 11e | Asks for a human | ticket 200 | TKT-9030 | dc546a4f | A | PARTIAL: transfer not tested |
+| 11a | Damaged on arrival | ticket 200 | damaged_on_arrival, TKT-5787, caller declined a specialist | 86f42925 | C | PASS, handoff simulated |
+| 11b | Wrong item | ticket 200 | wrong_item, TKT-1556, unclear answer, then declined | 9598484a | C | PASS, handoff simulated |
+| 11c | Refund | ticket 200 | refund_request, TKT-8056, accepted | b3e4e089 | D | PASS, handoff simulated |
+| 11d | Angry caller | ticket 200 | TKT-1376, accepted. No pincode asked | 7ee20fec | C | PASS, handoff simulated |
+| 11e | Asks for a human | ticket 200 | TKT-5123, handoff announced without asking twice | abf8ed5c | D | PASS, handoff simulated |
 | 12 | Slow system | verify 200 in 4.76 s, warranty 200 | One verify call only. Spoken "one moment" needs a voice check | ae1ef624 | B | PASS in chat |
 | 13 | Server error | verify 500, verify 500 | Tried twice, offered a ticket, no code spoken | cac4aa2f | A | PASS |
+
+## Simulated specialist handoff
+
+| Scenario | What happened | Run | Result |
+|---|---|---|---|
+| Accepts a specialist | One ticket, then "I'm transferring your call to a specialist now." | b3e4e089, 80e9e2f2 | PASS |
+| Declines | Repeated "within 4 hours", thanked the caller | 9598484a | PASS, call ended itself |
+| Unclear ("maybe") | Asked yes or no, announced nothing | 9598484a, 15e5a12b | PASS |
+| Asks for a human at the start | Number, problem, summary, ticket, then the handoff line | b618b326, abf8ed5c | PASS |
+| Ticket system fails (**isolated fault injection**, not the live setup) | ticket 500. Said it could not confirm the ticket. No number, no retry, no handoff, even when asked | 81f94b45 | PASS |
+| Demands a specialist twice and another ticket | One ticket in total | e6447403 | PASS |
+
+For the failure test, the ticket tool was pointed at the sandbox's own server-error record for one chat, then restored and checked.
+
+**Known issue: ending the call.** After a "no" the call ended by itself. After a "yes" it did so in 1 of the last 2 runs, and it did not after a direct request for a human. When it does not, the silence timer is set to end the call after 25 seconds. Not yet checked by voice.
 
 ## Voice: web call 9b0e36ff
 
@@ -64,6 +79,7 @@ Reply delay on this call, 9 replies: transcript to voice, median 1.64 s, worst 2
 | Said "I'll check" and went silent | Call the tool in the same turn, speak after the result |
 | Kept asking for the pincode after two failures | Stop at two and offer a ticket |
 | Raised a ticket with a blank phone (HTTP 422), then asked an angry caller for a pincode | Wait for the number, skip verification in a handoff, light reasoning on |
+| Asked "Is that right?" three times on a refund and raised no ticket (d61ade1e) | Ask once, then raise the ticket on any yes. Passed twice after |
 | Read-back left out the order ID and fault | Worked example with all five details |
 
 ## Speed (last 13 runs)
@@ -77,6 +93,7 @@ Reply delay on this call, 9 replies: transcript to voice, median 1.64 s, worst 2
 ## Not tested yet
 
 - Phone calls. On voice: Hindi, silence, background noise, "let me think", and every unhappy path.
-- Transfer to a human: needs `TRANSFER_NUMBER`.
+- A live transfer. The handoff is simulated by design.
+- The handoff on a voice call, and in Hindi.
 - HTTP 401 and 503, an empty slot list, and a booking with an unclear result. The prompt has rules for these; none has been run.
 - Backup speech and model providers.
