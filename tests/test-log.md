@@ -97,8 +97,8 @@ Same computer-voice method, English agent (version E rules).
 | Run | What happened | Result |
 |---|---|---|
 | 800ea2a7 | The caller said "yes, book it" three times without choosing a slot. Tara asked for the day and time each time. No booking call | PASS |
-| 39ea1216 | verify 200, warranty 200, slots 200, book 200, RPL-6400. This is the [full recording](https://drive.google.com/file/d/1k8QFasvWgDVAHX4cv-4R4_k8T5utGx2-/view) | PASS |
-| 26bad069 | Same tools, all 200, RPL-6400. One minute of it, uncut, is the [60-second recording](https://drive.google.com/file/d/1RroTVfjOS8C-ftkR8Y5QmIcw5Ib6ZrE0/view). Tara had to ask for the mobile number again at the start | PASS |
+| 39ea1216 | verify 200, warranty 200, slots 200, book 200, RPL-6400. This is the [full recording](https://drive.google.com/file/d/1TZfOKCpGjz-jJ5sXBUeaSlxIyqUp9_hS/view) | PASS |
+| 26bad069 | Same tools, all 200, RPL-6400. One minute of it, uncut, is the [60-second recording](https://drive.google.com/file/d/13Ak0v2J7gYGhu15BSsT76z_gnQX1TcGi/view). Tara had to ask for the mobile number again at the start | PASS |
 
 Reply delay, measured on the page, 12 replies in the last two calls: median 2.7 s, worst 3.3 s. That is slower than the 2.1 s median from the two earlier calls. The target is 1.5 s.
 

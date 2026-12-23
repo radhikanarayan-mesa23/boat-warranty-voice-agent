@@ -26,7 +26,7 @@ Keys live only in `.env`, which is not in this repo. It needs `BOLNA_API_KEY`, `
 
 Tara should read out a replacement number and "10 AM to 1 PM".
 
-Recordings: [60-second demo](https://drive.google.com/file/d/1RroTVfjOS8C-ftkR8Y5QmIcw5Ib6ZrE0/view) and [full call, uncut](https://drive.google.com/file/d/1k8QFasvWgDVAHX4cv-4R4_k8T5utGx2-/view). Real calls on the call page; the caller is a computer voice. The 60-second version is one unbroken stretch at normal speed.
+Recordings: [60-second demo](https://drive.google.com/file/d/13Ak0v2J7gYGhu15BSsT76z_gnQX1TcGi/view) and [full call, uncut](https://drive.google.com/file/d/1TZfOKCpGjz-jJ5sXBUeaSlxIyqUp9_hS/view). Real calls on the call page; the caller is a computer voice. The 60-second version is one unbroken stretch at normal speed.
 
 ## Call Tara
 

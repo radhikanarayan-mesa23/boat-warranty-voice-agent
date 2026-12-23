@@ -10,7 +10,7 @@
 - [ ] Deck and eval set shared as "anyone with the link can view"
 - [x] Web call link on slide 4: https://radhikanarayan-mesa23.github.io/boat-warranty-call/ (connects from a signed-out browser)
 - [x] One full spoken call through that link
-- [x] 60-second recording, on slide 4: https://drive.google.com/file/d/1RroTVfjOS8C-ftkR8Y5QmIcw5Ib6ZrE0/view
+- [x] 60-second recording, on slide 4: https://drive.google.com/file/d/13Ak0v2J7gYGhu15BSsT76z_gnQX1TcGi/view
 - [x] Full Hindi booking by web call
 - [x] One-pager folder (prompt, tool JSON, test log): https://drive.google.com/drive/folders/1jIYGDVVS0IfOqJLjZMpCH6rIpaou5cUY
 - [x] GitHub repo made public
